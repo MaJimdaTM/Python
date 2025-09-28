@@ -1,0 +1,11 @@
+cropsKo = ["mangga", "kalamansi", "patola", "papaya", "alugbati"]
+
+v, w, x, y, z = cropsKo
+
+print ("Prutas:")
+print (v)
+print (w)
+print (y)
+print ("Gulay:")
+print (x)
+print (z)
