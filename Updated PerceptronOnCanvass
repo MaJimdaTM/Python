@@ -1,0 +1,77 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Perceptron class
+class Perceptron:
+    def __init__(self, num_inputs, learning_rate=0.00001):
+        # Initialize learning rate and bias
+        self.learning_rate = learning_rate
+        self.bias = 1
+        # Initialize random weights
+        self.weights = np.random.uniform(-1, 1, num_inputs + 1)  # +1 for bias
+
+    def activate(self, inputs):
+        # Compute weighted sum and apply step function
+        inputs = np.append(inputs, self.bias)  # Add bias to inputs
+        sum = np.dot(inputs, self.weights)
+        return 1 if sum > 0 else 0
+
+    def train(self, inputs, desired):
+        # Train the perceptron by adjusting weights
+        guess = self.activate(inputs)
+        error = desired - guess
+        if error != 0:
+            inputs = np.append(inputs, self.bias)  # Add bias to inputs
+            self.weights += self.learning_rate * error * inputs
+
+# Plotting and simulation
+def main():
+    # Initialize parameters
+    num_points = 500
+    learning_rate = 0.00001
+    width, height = 400, 400
+
+    # Create random points
+    x_points = np.random.uniform(0, width, num_points)
+    y_points = np.random.uniform(0, height, num_points)
+
+    # Define the target line function
+    def f(x):
+        return 1.2 * x + 50
+
+    # Compute desired outputs
+    desired = np.where(y_points > f(x_points), 1, 0)
+
+    # Initialize perceptron
+    perceptron = Perceptron(num_inputs=2, learning_rate=learning_rate)
+
+    # Train the perceptron
+    for _ in range(10001):  # 0 to 10000 iterations
+        for i in range(num_points):
+            perceptron.train([x_points[i], y_points[i]], desired[i])
+
+    # Plot results
+    plt.figure(figsize=(6, 6))  # Set plot size
+    plt.xlim(0, width)
+    plt.ylim(0, height)
+
+    # Plot the target line
+    x_line = np.array([0, width])
+    y_line = f(x_line)
+    plt.plot(x_line, y_line, color='black', linewidth=2, label='Target Line')
+
+    # Plot points
+    for i in range(num_points):
+        guess = perceptron.activate([x_points[i], y_points[i]])
+        color = 'blue' if guess == 0 else 'red'  # Blue for 0, Red for 1
+        plt.scatter(x_points[i], y_points[i], color=color, s=30)
+
+    plt.title('Perceptron Classification')
+    plt.xlabel('X')
+    plt.ylabel('Y')
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+if __name__ == "__main__":
+    main()
