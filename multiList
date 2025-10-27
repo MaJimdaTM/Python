@@ -1,0 +1,12 @@
+# List items with the same data and mixed data types
+# Print multiple list without repeating print() commands
+
+lista0 = ["mansanas", "saging", "aratiles", "kaimito", "mansanas"]
+lista1 = [1, 5, 7, 9, 3, 0, 6]
+lista2 = [True, False, False, False, True]
+lista3 = ["Saging", True, 9, "kaimito", "bangus", 3, False]
+
+v = [lista0, lista1, lista2, lista3]
+
+for x in v:
+	print(x)
